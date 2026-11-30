@@ -1,0 +1,559 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "CRM Record Objects",
+    "description" : "Basepom for all HubSpot Projects",
+    "version" : "2027-03-beta",
+    "x-hubspot-product-tier-requirements" : {
+      "marketing" : "FREE",
+      "sales" : "FREE",
+      "service" : "FREE",
+      "cms" : "FREE",
+      "commerce" : "FREE",
+      "crmHub" : "FREE",
+      "dataHub" : "FREE"
+    }
+  },
+  "servers" : [ {
+    "url" : "https://api.hubapi.com"
+  } ],
+  "tags" : [ {
+    "name" : "Basic"
+  }, {
+    "name" : "Batch"
+  } ],
+  "paths" : {
+    "/crm/record-images/2027-03-beta/{objectTypeId}/batch/read" : {
+      "post" : {
+        "tags" : [ "Batch" ],
+        "summary" : "Batch read images",
+        "description" : "Retrieve images for multiple CRM records in a single request. This endpoint allows you to fetch images associated with specified records by their IDs. It supports up to 100 records per request, and duplicate IDs will return a single result. You can specify the property used to identify records, such as 'hs_object_id', 'email' for contacts, or 'domain' for companies.",
+        "operationId" : "post-/crm/record-images/2027-03-beta/{objectTypeId}/batch/read",
+        "parameters" : [ {
+          "name" : "objectTypeId",
+          "in" : "path",
+          "description" : "The unique identifier for the type of object whose images are being retrieved.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "example" : null
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BatchReadRecordImagesRequest"
+              },
+              "example" : null
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "All inputs resolved",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BatchReadRecordImagesResponse"
+                },
+                "example" : null
+              }
+            }
+          },
+          "207" : {
+            "description" : "Some inputs failed; see errors",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BatchReadRecordImagesResponse"
+                },
+                "example" : null
+              }
+            }
+          },
+          "default" : {
+            "description" : "",
+            "$ref" : "#/components/responses/Error"
+          }
+        },
+        "security" : [ {
+          "oauth2" : [ "record_images.signed_urls.read" ]
+        }, {
+          "oauth2" : [ "crm.record_images.read" ]
+        } ],
+        "x-hubspot-user-level-auth" : {
+          "internalOnly" : false
+        }
+      }
+    },
+    "/crm/record-images/2027-03-beta/{objectTypeId}/{objectId}" : {
+      "get" : {
+        "tags" : [ "Basic" ],
+        "summary" : "Retrieve",
+        "description" : "Retrieve the image associated with a specific CRM record in your HubSpot account. This endpoint allows you to access the image URL and its expiration date for a given record type and ID. It is useful for displaying or managing record images within your applications.",
+        "operationId" : "get-/crm/record-images/2027-03-beta/{objectTypeId}/{objectId}",
+        "parameters" : [ {
+          "name" : "objectId",
+          "in" : "path",
+          "description" : "The unique identifier of the specific object whose image is being retrieved.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64",
+            "example" : null
+          }
+        }, {
+          "name" : "objectTypeId",
+          "in" : "path",
+          "description" : "The unique identifier for the type of object (e.g., contact, company) whose image is being retrieved.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "example" : null
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RecordImageResponse"
+                },
+                "example" : null
+              }
+            }
+          },
+          "default" : {
+            "description" : "",
+            "$ref" : "#/components/responses/Error"
+          }
+        },
+        "security" : [ {
+          "oauth2" : [ "record_images.signed_urls.read" ]
+        }, {
+          "oauth2" : [ "crm.record_images.read" ]
+        } ],
+        "x-hubspot-user-level-auth" : {
+          "internalOnly" : false
+        }
+      },
+      "put" : {
+        "tags" : [ "Basic" ],
+        "summary" : "Update Image",
+        "description" : "Update the image associated with a specific CRM record. This endpoint allows you to upload a new image file for a given record identified by its object type and ID. The image must be provided in binary format as part of a multipart/form-data request.",
+        "operationId" : "put-/crm/record-images/2027-03-beta/{objectTypeId}/{objectId}",
+        "parameters" : [ {
+          "name" : "objectId",
+          "in" : "path",
+          "description" : "The unique identifier of the specific record whose image is being updated.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64",
+            "example" : null
+          }
+        }, {
+          "name" : "objectTypeId",
+          "in" : "path",
+          "description" : "The unique identifier of the object type for which the image is being updated.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "example" : null
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "required" : [ "file" ],
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary",
+                    "example" : null
+                  }
+                },
+                "example" : null
+              },
+              "example" : null
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RecordImageResponse"
+                },
+                "example" : null
+              }
+            }
+          },
+          "default" : {
+            "description" : "",
+            "$ref" : "#/components/responses/Error"
+          }
+        },
+        "security" : [ {
+          "oauth2" : [ "crm.record_images.write" ]
+        } ],
+        "x-hubspot-user-level-auth" : {
+          "internalOnly" : false
+        }
+      },
+      "delete" : {
+        "tags" : [ "Basic" ],
+        "summary" : "Delete",
+        "description" : "Delete a specific record image in your HubSpot account. This operation removes the image associated with the specified object type and object ID. Use this endpoint to manage and clean up images that are no longer needed for your CRM records.",
+        "operationId" : "delete-/crm/record-images/2027-03-beta/{objectTypeId}/{objectId}",
+        "parameters" : [ {
+          "name" : "objectId",
+          "in" : "path",
+          "description" : "The unique identifier of the object whose image is to be deleted.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64",
+            "example" : null
+          }
+        }, {
+          "name" : "objectTypeId",
+          "in" : "path",
+          "description" : "The unique identifier of the object type for which the image is associated.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "example" : null
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No content",
+            "content" : { }
+          },
+          "default" : {
+            "description" : "",
+            "$ref" : "#/components/responses/Error"
+          }
+        },
+        "security" : [ {
+          "oauth2" : [ "crm.record_images.write" ]
+        } ],
+        "x-hubspot-user-level-auth" : {
+          "internalOnly" : false
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "BatchReadRecordImagesRequest" : {
+        "required" : [ "inputs" ],
+        "type" : "object",
+        "properties" : {
+          "idProperty" : {
+            "type" : "string",
+            "description" : "A string indicating the property used to identify records. It defaults to 'hs_object_id' if omitted, but can also be 'email' for contacts or 'domain' for companies.",
+            "example" : null
+          },
+          "inputs" : {
+            "type" : "array",
+            "description" : "An array of records to fetch images for, allowing 1 to 100 inputs. Duplicate values will return a single result. Each entry is a record ID or the value of the idProperty when set.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/RecordImageInput"
+            }
+          }
+        },
+        "example" : null
+      },
+      "BatchReadRecordImagesResponse" : {
+        "required" : [ "errors", "results" ],
+        "type" : "object",
+        "properties" : {
+          "errors" : {
+            "type" : "array",
+            "description" : "An array of RecordImageError objects, each describing an error that occurred during the batch operation, including the error category and associated record IDs.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/RecordImageError"
+            }
+          },
+          "results" : {
+            "type" : "array",
+            "description" : "An array of RecordImageResult objects, each containing details about a successfully retrieved record image, including its URL and expiration date.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/RecordImageResult"
+            }
+          }
+        },
+        "example" : null
+      },
+      "Error" : {
+        "required" : [ "category", "correlationId", "message" ],
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "description" : "The error category.",
+            "example" : null
+          },
+          "context" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "array",
+              "example" : null,
+              "items" : {
+                "type" : "string",
+                "example" : null
+              }
+            },
+            "description" : "Context about the error condition, provided as an object with additional properties.",
+            "example" : "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+          },
+          "correlationId" : {
+            "type" : "string",
+            "description" : "A unique identifier for the request. Include this value with any error reports or support tickets.",
+            "format" : "uuid",
+            "example" : "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+          },
+          "errors" : {
+            "type" : "array",
+            "description" : "Further information about the error, represented as an array of ErrorDetail objects.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/ErrorDetail"
+            }
+          },
+          "links" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "example" : null
+            },
+            "description" : "A map of link names to associated URIs containing documentation about the error or recommended remediation steps.",
+            "example" : null
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "A human readable message describing the error along with remediation steps where appropriate.",
+            "example" : "An error occurred"
+          },
+          "subCategory" : {
+            "type" : "string",
+            "description" : "A specific category that contains more specific detail about the error.",
+            "example" : null
+          }
+        },
+        "example" : {
+          "message" : "Invalid input (details will vary based on the error)",
+          "correlationId" : "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+          "category" : "VALIDATION_ERROR",
+          "links" : {
+            "knowledge-base" : "https://www.hubspot.com/products/service/knowledge-base"
+          }
+        }
+      },
+      "ErrorDetail" : {
+        "required" : [ "message" ],
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "description" : "The status code associated with the error detail.",
+            "example" : null
+          },
+          "context" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "array",
+              "example" : null,
+              "items" : {
+                "type" : "string",
+                "example" : null
+              }
+            },
+            "description" : "Context about the error condition, represented as an object with additional properties that are arrays of strings.",
+            "example" : "{missingScopes=[scope1, scope2]}"
+          },
+          "in" : {
+            "type" : "string",
+            "description" : "The name of the field or parameter in which the error was found.",
+            "example" : null
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "A human readable message describing the error along with remediation steps where appropriate.",
+            "example" : null
+          },
+          "subCategory" : {
+            "type" : "string",
+            "description" : "A specific category that contains more specific detail about the error.",
+            "example" : null
+          }
+        },
+        "example" : null
+      },
+      "RecordImageError" : {
+        "required" : [ "category", "ids", "message" ],
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "description" : "The error category, indicating the type of error encountered. Valid values include 'OBJECT_NOT_FOUND' and 'VALIDATION_ERROR'.",
+            "example" : null,
+            "enum" : [ "OBJECT_NOT_FOUND", "VALIDATION_ERROR" ]
+          },
+          "ids" : {
+            "type" : "array",
+            "description" : "An array of strings representing the IDs associated with the error.",
+            "example" : null,
+            "items" : {
+              "type" : "string",
+              "example" : null
+            }
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "A human-readable message that describes the error.",
+            "example" : null
+          }
+        },
+        "example" : null
+      },
+      "RecordImageInput" : {
+        "required" : [ "id" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : "The unique identifier for the record whose image is being requested. This is a string.",
+            "example" : null
+          }
+        },
+        "example" : null
+      },
+      "RecordImageResponse" : {
+        "required" : [ "expiresAt", "url" ],
+        "type" : "object",
+        "properties" : {
+          "expiresAt" : {
+            "type" : "string",
+            "description" : "The date and time when the URL will expire, in ISO 8601 format. This indicates until when the image URL is valid.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "url" : {
+            "type" : "string",
+            "description" : "The URL of the record image. It is a string representing the location where the image can be accessed.",
+            "example" : null
+          }
+        },
+        "example" : null
+      },
+      "RecordImageResult" : {
+        "required" : [ "expiresAt", "id", "url" ],
+        "type" : "object",
+        "properties" : {
+          "expiresAt" : {
+            "type" : "string",
+            "description" : "The date and time when the record image URL expires, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "id" : {
+            "type" : "string",
+            "description" : "The unique identifier for the record image, represented as a string.",
+            "example" : null
+          },
+          "url" : {
+            "type" : "string",
+            "description" : "The URL where the record image can be accessed, represented as a string.",
+            "example" : null
+          }
+        },
+        "example" : null
+      }
+    },
+    "responses" : {
+      "Error" : {
+        "description" : "An error occurred.",
+        "content" : {
+          "*/*" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/Error"
+            },
+            "example" : null
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "developer_hapikey" : {
+        "type" : "apiKey",
+        "name" : "hapikey",
+        "in" : "query"
+      },
+      "oauth2" : {
+        "type" : "oauth2",
+        "flows" : {
+          "authorizationCode" : {
+            "authorizationUrl" : "https://app.hubspot.com/oauth/authorize",
+            "tokenUrl" : "https://api.hubapi.com/oauth/v1/token",
+            "scopes" : {
+              "crm.record_images.read" : "",
+              "crm.record_images.write" : "",
+              "record_images.signed_urls.read" : ""
+            }
+          }
+        },
+        "x-hubspot-app-availability" : {
+          "crm.record_images.read" : {
+            "user" : [ "public", "private" ],
+            "developer" : false
+          },
+          "crm.record_images.write" : {
+            "user" : [ "public", "private" ],
+            "developer" : false
+          },
+          "record_images.signed_urls.read" : {
+            "portal" : [ "public", "private" ],
+            "developer" : false
+          }
+        }
+      }
+    }
+  },
+  "x-hubspot-product-tier-requirements" : {
+    "marketing" : "FREE",
+    "sales" : "FREE",
+    "service" : "FREE",
+    "cms" : "FREE",
+    "commerce" : "FREE",
+    "crmHub" : "FREE",
+    "dataHub" : "FREE"
+  }
+}
