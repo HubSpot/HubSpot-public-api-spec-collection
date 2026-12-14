@@ -1,0 +1,489 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "Account Connected Email Inbox Status",
+    "description" : "Basepom for all HubSpot Projects",
+    "version" : "2027-03-beta",
+    "x-hubspot-product-tier-requirements" : {
+      "marketing" : "FREE",
+      "sales" : "FREE",
+      "service" : "FREE",
+      "cms" : "FREE",
+      "commerce" : "FREE",
+      "crmHub" : "FREE",
+      "dataHub" : "FREE"
+    }
+  },
+  "servers" : [ {
+    "url" : "https://api.hubapi.com"
+  } ],
+  "tags" : [ {
+    "name" : "Batch"
+  } ],
+  "paths" : {
+    "/account/connected-accounts/2027-03-beta/email-connection-status/batch/read" : {
+      "post" : {
+        "tags" : [ "Batch" ],
+        "summary" : "Batch read status",
+        "description" : "Retrieve the personal inbox connection status for a batch of users. It returns the status of each connected personal inbox, indicating whether the email is connected, needs reconnection, or is inactive. This can be useful for managing and monitoring the email connectivity of users at scale.",
+        "operationId" : "post-/account/connected-accounts/2027-03-beta/email-connection-status/batch/read",
+        "parameters" : [ ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BatchInputPublicObjectId"
+              },
+              "example" : null
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BatchResponseUserEmailConnectionStatus"
+                },
+                "example" : null
+              }
+            }
+          },
+          "207" : {
+            "description" : "multiple statuses",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BatchResponseUserEmailConnectionStatusWithErrors"
+                },
+                "example" : null
+              }
+            }
+          },
+          "default" : {
+            "description" : "",
+            "$ref" : "#/components/responses/Error"
+          }
+        },
+        "security" : [ {
+          "oauth2" : [ "mcp.users.read" ]
+        }, {
+          "oauth2" : [ "crm.objects.users.read" ]
+        } ],
+        "x-hubspot-user-level-auth" : {
+          "internalOnly" : false
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "BatchInputPublicObjectId" : {
+        "required" : [ "inputs" ],
+        "type" : "object",
+        "properties" : {
+          "inputs" : {
+            "type" : "array",
+            "description" : "An array of PublicObjectId objects, each containing a unique identifier string for a public object. This array is required to specify the objects to be processed in the batch operation.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/PublicObjectId"
+            }
+          }
+        },
+        "example" : null
+      },
+      "BatchResponseUserEmailConnectionStatus" : {
+        "required" : [ "completedAt", "results", "startedAt", "status" ],
+        "type" : "object",
+        "properties" : {
+          "completedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the batch operation was completed, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "links" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "example" : null
+            },
+            "description" : "A map of link names to associated URIs, providing additional information or resources related to the batch operation.",
+            "example" : null
+          },
+          "requestedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the batch request was initially made, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "results" : {
+            "type" : "array",
+            "description" : "An array of UserEmailConnectionStatus objects, each representing the email connection status for a specific user.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/UserEmailConnectionStatus"
+            }
+          },
+          "startedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the batch operation started processing, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "The current status of the batch operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+            "example" : null,
+            "enum" : [ "CANCELED", "COMPLETE", "PENDING", "PROCESSING" ]
+          }
+        },
+        "example" : null
+      },
+      "BatchResponseUserEmailConnectionStatusWithErrors" : {
+        "required" : [ "completedAt", "results", "startedAt", "status" ],
+        "type" : "object",
+        "properties" : {
+          "completedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the batch operation was completed, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "errors" : {
+            "type" : "array",
+            "description" : "An array of errors that occurred during the batch operation, each providing detailed information about the error.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/StandardError"
+            }
+          },
+          "links" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "example" : null
+            },
+            "description" : "A map of link names to associated URIs, which may provide additional information or resources related to the operation.",
+            "example" : null
+          },
+          "numErrors" : {
+            "type" : "integer",
+            "description" : "The total number of errors encountered during the batch operation.",
+            "format" : "int32",
+            "example" : null
+          },
+          "requestedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the batch operation was requested, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "results" : {
+            "type" : "array",
+            "description" : "An array of user email connection statuses, detailing the connection status for each user included in the batch operation.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/UserEmailConnectionStatus"
+            }
+          },
+          "startedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the batch operation started, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "The current status of the batch operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+            "example" : null,
+            "enum" : [ "CANCELED", "COMPLETE", "PENDING", "PROCESSING" ]
+          }
+        },
+        "example" : null
+      },
+      "Error" : {
+        "required" : [ "category", "correlationId", "message" ],
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "description" : "The error category, providing a high-level classification of the error.",
+            "example" : null
+          },
+          "context" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "array",
+              "example" : null,
+              "items" : {
+                "type" : "string",
+                "example" : null
+              }
+            },
+            "description" : "Context about the error condition, represented as an object with additional properties that are arrays of strings.",
+            "example" : "{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}"
+          },
+          "correlationId" : {
+            "type" : "string",
+            "description" : "A unique identifier for the request. Include this value with any error reports or support tickets. It is formatted as a UUID.",
+            "format" : "uuid",
+            "example" : "aeb5f871-7f07-4993-9211-075dc63e7cbf"
+          },
+          "errors" : {
+            "type" : "array",
+            "description" : "Further information about the error, represented as an array of ErrorDetail objects.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/ErrorDetail"
+            }
+          },
+          "links" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "example" : null
+            },
+            "description" : "A map of link names to associated URIs containing documentation about the error or recommended remediation steps.",
+            "example" : null
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "A human readable message describing the error along with remediation steps where appropriate.",
+            "example" : "An error occurred"
+          },
+          "subCategory" : {
+            "type" : "string",
+            "description" : "A specific category that contains more specific detail about the error.",
+            "example" : null
+          }
+        },
+        "example" : {
+          "message" : "Invalid input (details will vary based on the error)",
+          "correlationId" : "aeb5f871-7f07-4993-9211-075dc63e7cbf",
+          "category" : "VALIDATION_ERROR",
+          "links" : {
+            "knowledge-base" : "https://www.hubspot.com/products/service/knowledge-base"
+          }
+        }
+      },
+      "ErrorDetail" : {
+        "required" : [ "message" ],
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "description" : "The status code associated with the error detail, indicating the type of error.",
+            "example" : null
+          },
+          "context" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "array",
+              "example" : null,
+              "items" : {
+                "type" : "string",
+                "example" : null
+              }
+            },
+            "description" : "An object containing additional context about the error condition. It can include various properties, each represented as an array of strings, to give more insight into the error.",
+            "example" : "{missingScopes=[scope1, scope2]}"
+          },
+          "in" : {
+            "type" : "string",
+            "description" : "The name of the field or parameter in which the error was found. It provides context about where the error occurred.",
+            "example" : null
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "A human-readable message describing the error along with remediation steps where appropriate. This is a required property.",
+            "example" : null
+          },
+          "subCategory" : {
+            "type" : "string",
+            "description" : "A specific category that contains more specific detail about the error, providing further classification.",
+            "example" : null
+          }
+        },
+        "example" : null
+      },
+      "InboxStatusView" : {
+        "required" : [ "inboxId", "status" ],
+        "type" : "object",
+        "properties" : {
+          "inboxId" : {
+            "type" : "string",
+            "description" : "The unique identifier for the inbox. It is a string used to specify which inbox the status pertains to.",
+            "example" : null
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "The current connection status of the inbox. It is a string that can have one of the following values: 'CONNECTED', 'NEEDS_RECONNECT', or 'INACTIVE'.",
+            "example" : null,
+            "enum" : [ "CONNECTED", "INACTIVE", "NEEDS_RECONNECT" ]
+          }
+        },
+        "example" : null
+      },
+      "PublicObjectId" : {
+        "required" : [ "id" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : "A string representing the unique identifier for the object.",
+            "example" : null
+          }
+        },
+        "description" : "Contains the Id of a Public Object",
+        "example" : null
+      },
+      "StandardError" : {
+        "required" : [ "category", "context", "errors", "links", "message", "status" ],
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "description" : "A string representing the category of the error.",
+            "example" : null
+          },
+          "context" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "array",
+              "example" : null,
+              "items" : {
+                "type" : "string",
+                "example" : null
+              }
+            },
+            "description" : "An object containing additional context about the error condition, with properties that map to arrays of strings.",
+            "example" : null
+          },
+          "errors" : {
+            "type" : "array",
+            "description" : "An array of ErrorDetail objects providing further information about the error.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/ErrorDetail"
+            }
+          },
+          "id" : {
+            "type" : "string",
+            "description" : "A string representing a unique identifier for the error.",
+            "example" : null
+          },
+          "links" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "example" : null
+            },
+            "description" : "An object mapping link names to associated URIs that contain documentation about the error or recommended remediation steps.",
+            "example" : null
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "A string containing a human-readable message describing the error.",
+            "example" : null
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : "A string indicating the status of the error.",
+            "format" : "int32",
+            "example" : null
+          },
+          "subCategory" : {
+            "type" : "object",
+            "properties" : { },
+            "description" : "An object providing more specific details about the error category.",
+            "example" : null
+          }
+        },
+        "description" : "Ye olde error",
+        "example" : null
+      },
+      "UserEmailConnectionStatus" : {
+        "required" : [ "anyConnectedPersonalInbox", "personalInboxes", "userId" ],
+        "type" : "object",
+        "properties" : {
+          "anyConnectedPersonalInbox" : {
+            "type" : "boolean",
+            "description" : "A boolean indicating whether the user has any personal inbox connected.",
+            "example" : null
+          },
+          "personalInboxes" : {
+            "type" : "array",
+            "description" : "An array of inbox status views, each representing the connection status of a personal inbox associated with the user.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/InboxStatusView"
+            }
+          },
+          "userId" : {
+            "type" : "string",
+            "description" : "The unique identifier for the user, represented as a string.",
+            "example" : null
+          }
+        },
+        "example" : null
+      }
+    },
+    "responses" : {
+      "Error" : {
+        "description" : "An error occurred.",
+        "content" : {
+          "*/*" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/Error"
+            },
+            "example" : null
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "developer_hapikey" : {
+        "type" : "apiKey",
+        "name" : "hapikey",
+        "in" : "query"
+      },
+      "oauth2" : {
+        "type" : "oauth2",
+        "flows" : {
+          "authorizationCode" : {
+            "authorizationUrl" : "https://app.hubspot.com/oauth/authorize",
+            "tokenUrl" : "https://api.hubapi.com/oauth/v1/token",
+            "scopes" : {
+              "crm.objects.users.read" : "",
+              "mcp.users.read" : ""
+            }
+          }
+        },
+        "x-hubspot-app-availability" : {
+          "crm.objects.users.read" : {
+            "portal" : [ "public", "private" ],
+            "developer" : false
+          },
+          "mcp.users.read" : {
+            "portal" : [ "public", "private" ],
+            "user" : [ "public", "private" ],
+            "developer" : false
+          }
+        }
+      }
+    }
+  },
+  "x-hubspot-product-tier-requirements" : {
+    "marketing" : "FREE",
+    "sales" : "FREE",
+    "service" : "FREE",
+    "cms" : "FREE",
+    "commerce" : "FREE",
+    "crmHub" : "FREE",
+    "dataHub" : "FREE"
+  }
+}
