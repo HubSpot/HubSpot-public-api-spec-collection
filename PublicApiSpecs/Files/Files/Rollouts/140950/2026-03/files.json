@@ -1404,50 +1404,6 @@
         } ]
       }
     },
-    "/files/2026-03/folders/update/async/tasks/{taskId}/status" : {
-      "get" : {
-        "tags" : [ "Folders" ],
-        "summary" : "Check folder update status",
-        "description" : "Check status of folder update. Folder updates happen asynchronously.",
-        "operationId" : "get-/files/2026-03/folders/update/async/tasks/{taskId}/status_checkUpdateStatus",
-        "parameters" : [ {
-          "name" : "taskId",
-          "in" : "path",
-          "description" : "",
-          "required" : true,
-          "style" : "simple",
-          "explode" : false,
-          "schema" : {
-            "type" : "string",
-            "example" : null
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "description" : "successful operation",
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/FolderActionResponse"
-                },
-                "example" : null
-              }
-            }
-          },
-          "default" : {
-            "description" : "",
-            "$ref" : "#/components/responses/Error"
-          }
-        },
-        "security" : [ {
-          "oauth2" : [ "files.ui_hidden.write" ]
-        }, {
-          "oauth2" : [ "files" ]
-        }, {
-          "oauth2" : [ "files.write" ]
-        } ]
-      }
-    },
     "/files/2026-03/folders/{folderId}" : {
       "get" : {
         "tags" : [ "Folders" ],
@@ -1706,6 +1662,7 @@
           },
           "results" : {
             "type" : "array",
+            "description" : "An array of File objects representing the files in the collection.",
             "example" : null,
             "items" : {
               "$ref" : "#/components/schemas/File"
@@ -1723,6 +1680,7 @@
           },
           "results" : {
             "type" : "array",
+            "description" : "An array of folder objects, each representing a folder within the file manager. Each folder includes details such as its ID, name, path, and timestamps for creation and updates.",
             "example" : null,
             "items" : {
               "$ref" : "#/components/schemas/Folder"
@@ -1877,6 +1835,7 @@
           },
           "expiresAt" : {
             "type" : "integer",
+            "description" : "A Unix timestamp in milliseconds indicating when the file will expire.",
             "format" : "int64",
             "example" : null
           },
@@ -1929,6 +1888,7 @@
           },
           "sourceGroup" : {
             "type" : "string",
+            "description" : "The source group of the file, with valid values including 'UNKNOWN', 'CONTENT', 'FORMS', 'CONVERSATIONS', and 'UI_EXTENSIONS'.",
             "example" : null,
             "enum" : [ "CONTENT", "CONVERSATIONS", "FORMS", "UI_EXTENSIONS", "UNKNOWN" ]
           },
@@ -2043,10 +2003,12 @@
           },
           "clearExpires" : {
             "type" : "boolean",
+            "description" : "A boolean indicating whether the expiration date should be cleared.",
             "example" : null
           },
           "expiresAt" : {
             "type" : "string",
+            "description" : "The expiration date and time of the file, represented in ISO 8601 format.",
             "format" : "date-time",
             "example" : null
           },
@@ -2118,68 +2080,6 @@
             "type" : "string",
             "description" : "Timestamp of the latest update to the folder.",
             "format" : "date-time",
-            "example" : null
-          }
-        },
-        "example" : null
-      },
-      "FolderActionResponse" : {
-        "required" : [ "completedAt", "startedAt", "status", "taskId" ],
-        "type" : "object",
-        "properties" : {
-          "completedAt" : {
-            "type" : "string",
-            "description" : "When the requested changes have been completed.",
-            "format" : "date-time",
-            "example" : null
-          },
-          "errors" : {
-            "type" : "array",
-            "description" : "Detailed errors resulting from the task.",
-            "example" : null,
-            "items" : {
-              "$ref" : "#/components/schemas/StandardError"
-            }
-          },
-          "links" : {
-            "type" : "object",
-            "additionalProperties" : {
-              "type" : "string",
-              "example" : null
-            },
-            "description" : "Link to check the status of the task.",
-            "example" : null
-          },
-          "numErrors" : {
-            "type" : "integer",
-            "description" : "Number of errors resulting from the requested changes.",
-            "format" : "int32",
-            "example" : null
-          },
-          "requestedAt" : {
-            "type" : "string",
-            "description" : "Timestamp representing when the task was requested.",
-            "format" : "date-time",
-            "example" : null
-          },
-          "result" : {
-            "$ref" : "#/components/schemas/Folder"
-          },
-          "startedAt" : {
-            "type" : "string",
-            "description" : "Timestamp representing when the task was started at.",
-            "format" : "date-time",
-            "example" : null
-          },
-          "status" : {
-            "type" : "string",
-            "description" : "Current status of the task.",
-            "example" : null,
-            "enum" : [ "CANCELED", "COMPLETE", "PENDING", "PROCESSING" ]
-          },
-          "taskId" : {
-            "type" : "string",
-            "description" : "ID of the task.",
             "example" : null
           }
         },
@@ -2356,12 +2256,12 @@
         "properties" : {
           "after" : {
             "type" : "string",
-            "description" : "A paging cursor token for retrieving subsequent pages.",
+            "description" : "A string token used as a cursor to fetch the next page of results.",
             "example" : null
           },
           "link" : {
             "type" : "string",
-            "description" : "A URL that can be used to retrieve the next page results.",
+            "description" : "A string URL that points to the next page of results.",
             "example" : null
           }
         },
@@ -2387,12 +2287,12 @@
         "properties" : {
           "before" : {
             "type" : "string",
-            "description" : "A paging cursor token for retrieving previous pages.",
+            "description" : "A string token that indicates the position before the current page in the pagination sequence.",
             "example" : null
           },
           "link" : {
             "type" : "string",
-            "description" : "A URL that can be used to retrieve the previous pages' results.",
+            "description" : "A string URL that provides the link to access the previous page of results.",
             "example" : null
           }
         },
@@ -2456,7 +2356,7 @@
         "properties" : {
           "category" : {
             "type" : "string",
-            "description" : "The main category of the error.",
+            "description" : "A string categorizing the error.",
             "example" : null
           },
           "context" : {
@@ -2469,12 +2369,12 @@
                 "example" : null
               }
             },
-            "description" : "Additional context-specific information related to the error.",
+            "description" : "An object containing additional context about the error condition, with keys as context names and values as arrays of strings.",
             "example" : null
           },
           "errors" : {
             "type" : "array",
-            "description" : "The detailed error objects.",
+            "description" : "An array of ErrorDetail objects providing further information about the error.",
             "example" : null,
             "items" : {
               "$ref" : "#/components/schemas/ErrorDetail"
@@ -2482,7 +2382,7 @@
           },
           "id" : {
             "type" : "string",
-            "description" : "A unique ID for the error instance.",
+            "description" : "A string representing the unique identifier of the error.",
             "example" : null
           },
           "links" : {
@@ -2491,23 +2391,23 @@
               "type" : "string",
               "example" : null
             },
-            "description" : "URLs linking to documentation or resources associated with the error.",
+            "description" : "An object mapping link names to associated URIs containing documentation about the error or recommended remediation steps.",
             "example" : null
           },
           "message" : {
             "type" : "string",
-            "description" : "A human-readable string describing the error and possible remediation steps.",
+            "description" : "A string containing a human-readable message describing the error.",
             "example" : null
           },
           "status" : {
             "type" : "string",
-            "description" : "The HTTP status code associated with the error.",
+            "description" : "A string indicating the status of the error.",
             "example" : null
           },
           "subCategory" : {
             "type" : "object",
             "properties" : { },
-            "description" : "A more specific error category within each main category.",
+            "description" : "An object providing more specific details about the error category.",
             "example" : null
           }
         },
