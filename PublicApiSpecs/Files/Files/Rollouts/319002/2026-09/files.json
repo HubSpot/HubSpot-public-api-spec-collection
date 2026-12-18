@@ -18,6 +18,8 @@
     "url" : "https://api.hubapi.com"
   } ],
   "tags" : [ {
+    "name" : "Basic"
+  }, {
     "name" : "Files"
   }, {
     "name" : "Folders"
@@ -1394,6 +1396,50 @@
         } ]
       }
     },
+    "/files/2026-09/folders/update/async/tasks/{taskId}/status" : {
+      "get" : {
+        "tags" : [ "Basic" ],
+        "summary" : "Retrieve async folder status",
+        "description" : "Retrieve the status of an asynchronous folder update task in the HubSpot File Manager. This endpoint allows you to check the progress or completion status of a folder update operation by providing the task ID. This endpoint is deprecated.",
+        "operationId" : "get-/files/2026-09/folders/update/async/tasks/{taskId}/status",
+        "parameters" : [ {
+          "name" : "taskId",
+          "in" : "path",
+          "description" : "The unique identifier of the asynchronous task whose status is being retrieved.",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "example" : null
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FolderActionResponse"
+                },
+                "example" : null
+              }
+            }
+          },
+          "default" : {
+            "description" : "",
+            "$ref" : "#/components/responses/Error"
+          }
+        },
+        "security" : [ {
+          "oauth2" : [ "files.ui_hidden.write" ]
+        }, {
+          "oauth2" : [ "files" ]
+        }, {
+          "oauth2" : [ "files.write" ]
+        } ]
+      }
+    },
     "/files/2026-09/folders/{folderId}" : {
       "get" : {
         "tags" : [ "Folders" ],
@@ -2070,6 +2116,68 @@
             "type" : "string",
             "description" : "The date and time when the folder was last updated, in ISO 8601 format.",
             "format" : "date-time",
+            "example" : null
+          }
+        },
+        "example" : null
+      },
+      "FolderActionResponse" : {
+        "required" : [ "completedAt", "startedAt", "status", "taskId" ],
+        "type" : "object",
+        "properties" : {
+          "completedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the folder action was completed, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "errors" : {
+            "type" : "array",
+            "description" : "An array of StandardError objects detailing any errors that occurred during the folder action.",
+            "example" : null,
+            "items" : {
+              "$ref" : "#/components/schemas/StandardError"
+            }
+          },
+          "links" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "example" : null
+            },
+            "description" : "A map of link names to associated URIs, providing additional information or resources related to the folder action.",
+            "example" : null
+          },
+          "numErrors" : {
+            "type" : "integer",
+            "description" : "The number of errors that occurred during the folder action.",
+            "format" : "int32",
+            "example" : null
+          },
+          "requestedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the folder action was requested, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "result" : {
+            "$ref" : "#/components/schemas/Folder"
+          },
+          "startedAt" : {
+            "type" : "string",
+            "description" : "The date and time when the folder action started, in ISO 8601 format.",
+            "format" : "date-time",
+            "example" : null
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "The current status of the folder action. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+            "example" : null,
+            "enum" : [ "CANCELED", "COMPLETE", "PENDING", "PROCESSING" ]
+          },
+          "taskId" : {
+            "type" : "string",
+            "description" : "The unique identifier for the folder action task.",
             "example" : null
           }
         },
